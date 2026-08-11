@@ -1,0 +1,26 @@
+services:
+  mcp-a:
+    build: ./server
+    environment:
+      MCP_STATE_SECRET: ${MCP_STATE_SECRET}
+      MCP_STATE_TTL_SECONDS: ${MCP_STATE_TTL_SECONDS:-300}
+      MCP_ALLOWED_ORIGINS: ${MCP_ALLOWED_ORIGINS:-}
+    expose:
+      - "8000"
+
+  mcp-b:
+    build: ./server
+    environment:
+      MCP_STATE_SECRET: ${MCP_STATE_SECRET}
+      MCP_STATE_TTL_SECONDS: ${MCP_STATE_TTL_SECONDS:-300}
+      MCP_ALLOWED_ORIGINS: ${MCP_ALLOWED_ORIGINS:-}
+    expose:
+      - "8000"
+
+  nginx:
+    build: ./nginx
+    ports:
+      - "8080:80"
+    depends_on:
+      - mcp-a
+      - mcp-b
